@@ -1,0 +1,55 @@
+\section[Jittering e Transição]{Gerenciamento de Jittering e Transição}
+    \subsection{Estruturas de Espaçamento Estrito}
+
+        % SLIDE 5: Comparativo Prático de Reserva de Espaço
+        \begin{frame}{Comparativo de Reserva de Espaço}{Comportamento estrutural de comandos nativos}
+            O desalinhamento vertical (jittering) quebra o design de templates mal estruturados. Veja como a geometria do seu projeto se comporta aqui:
+
+            \begin{itemize}
+                \item Linha de Controle Estática (Sempre Presente).
+                \item \only<2>{Texto com \texttt{\textbackslash only}: Não ocupa espaço quando inativo.}
+                \item \uncover<3>{Texto com \texttt{\textbackslash uncover}: Reserva o espaço exato de forma invisível/transparente quando inativo.}
+                \item \visible<4>{Texto com \texttt{\textbackslash visible}: Mascara a exibição sem remover a área útil da caixa.}
+                \item \invisible<5>{Texto com \texttt{\textbackslash invisible}: Torna o conteúdo oculto de forma cirúrgica no frame número 5.}
+            \end{itemize}
+        \end{frame}
+
+        % SLIDE 6: Comandos Condicionais Avançados (Alt e Temporal)
+        \begin{frame}{Alternância Avançada com Alt e Temporal}{Modificação inline de propriedades textuais e matemáticas}
+            Estes comandos modificam as strings e elementos lógicos dinamicamente. Excelente para testar se os blocos nativos do seu template expandem ou tremem indevidamente.
+            
+            \begin{block}{Validação Lógica de Estados}
+                O resultado computado pelo algoritmo distribuído está matematicamente 
+                \alt<2>{\textbf{CORRETO (Modo Avançado)}}{\textbf{INCORRETO (Modo Base)}}.
+            \end{block}
+            
+            \vspace{0.3cm}
+            
+            \begin{block}{Análise de Linha Temporal de Parâmetros}
+                \temporal<3>{Texto Antes do Frame Três (Estado Oculto)}{Texto Durante o Frame Três (Estado Ativo e em Foco)}{Texto Após o Frame Três (Estado de Memória Passada)}
+            \end{block}
+        \end{frame}
+
+        % SLIDE 7: Overlayarea contra oscilações de layout
+        \begin{frame}{Ambiente Estrito Overlay}{Isolamento completo contra flutuações e pulos verticais}
+            O bloco abaixo possui tamanhos de conteúdo discrepantes. O uso do \texttt{overlayarea} impede que os elementos abaixo dele sofram deslocamento vertical, testando o gerenciamento de caixas do seu template.
+
+            \begin{overlayarea}{\textwidth}{3.2cm}
+                \only<1>{
+                    \textbf{Bloco Reduzido de Texto (Frame 1):}\\
+                    Contém apenas duas linhas curtas de validação primária.
+                }
+                \only<2>{
+                    \textbf{Bloco Expandido e Denso de Texto (Frame 2):}\\
+                    Cada divisão baseada em uma \textit{feature} $j$ e um valor de corte $s$ expõe diretamente os limites geométricos exatos do espaço amostral local. As regras rígidas de \textit{if-else} facilitam a engenharia reversa do \textit{dataset}, tornando o modelo mais vulnerável que redes neurais profundas. O template não pode oscilar sob nenhuma hipótese!
+                }
+            \end{overlayarea}
+
+            \vspace{0.1cm}
+            \hrule
+            \vspace{0.2cm}
+            
+            \begin{block}{Elemento de Controle Inferior}
+                Se este bloco se mover um único pixel para baixo quando você avançar do frame 1 para o frame 2, o layout do seu template está vulnerável a variações de conteúdo.
+            \end{block}
+        \end{frame}

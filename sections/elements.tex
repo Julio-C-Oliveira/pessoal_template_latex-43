@@ -1,0 +1,70 @@
+\section[Dados e Gráficos]{Layouts de Dados e Elementos Gráficos}
+    \subsection{Tabelas e Figuras}
+
+        % SLIDE 13: Tabela Estilizada com Cores Intercaladas nas Linhas
+        \begin{frame}{Tabela Estruturada de Alta Densidade}{Teste de contraste em linhas intercaladas via colortbl}
+            Este slide analisa se o seu template possui contraste suficiente para exibir textos sobre fundos alternados (zebrado) sem gerar caixas pretas legíveis ou ocultar fontes.
+        \end{frame}
+
+        \begin{frame}{Tabela Estruturada de Alta Densidade}{Teste de contraste em linhas intercaladas via colortbl}
+            \centering
+            
+            % 1. Comprime ao máximo o espaço em branco entre as colunas (padrão é 6pt)
+            \setlength{\tabcolsep}{3pt} 
+            
+            % 2. Aplica uma fonte bem menor (Scriptsize)
+            \scriptsize
+            
+            \rowcolors{2}{gray!10}{gray!30} 
+            % 3. Reduzi a largura da terceira coluna de 3.8cm para 2.8cm
+            \begin{tabular}{lcm{2.8cm}r}
+                \hline
+                \textbf{Métrica de Teste} & \textbf{Código VHDL} & \textbf{Descrição do Impacto Operacional} & \textbf{Eficiência (\%)} \\
+                \hline
+                Consumo de Memória & \texttt{0x7FFF} & Extrapolação do limite físico do buffer de pilha primário. & 14.52 \\
+                Latência de Rede & \texttt{0x1200} & Atraso induzido por colisões sucessivas nos nós de borda. & 89.12 \\
+                Processamento Core & \texttt{0xFA8C} & Alocação dinâmica de threads em regime de superaquecimento. & 45.00 \\
+                Vazamento de Dados & \texttt{0x002B} & Exposição geométrica exata dos limites do espaço amostral local. & 0.02 \\
+                Consistência Interna & \texttt{0xFFFF} & Índice final de convergência estrutural dos algoritmos. & 99.99 \\
+                \hline
+            \end{tabular}
+        \end{frame}
+
+        % SLIDE 14: Inserção de figuras lado a lado com legendas independentes
+        \begin{frame}{Inserção de Elementos Gráficos Lado a Lado}{Ambientes figure paralelos e acoplamento de legendas}
+            Avalia como o seu template se comporta em relação ao posicionamento e à tipografia de legendas (\texttt{\textbackslash caption}) quando inseridas em ambientes multicolunas.
+        \end{frame}
+
+        \begin{frame}{Inserção de Elementos Gráficos Lado a Lado}{Ambientes figure paralelos e acoplamento de legendas}
+            \begin{columns}[T]
+                \begin{column}{0.48\textwidth}
+                    \begin{figure}[H]
+                        \centering
+                        \color{blue!30}\rule{\linewidth}{3.2cm}
+                        \caption{Arquitetura de Divisão Estrutural FedT para Análise de Thresholds.}
+                    \end{figure}
+                \end{column}
+                
+                \begin{column}{0.48\textwidth}
+                    \begin{figure}[H]
+                        \centering
+                        \color{red!30}\rule{\linewidth}{3.2cm}
+                        \caption{Mapeamento Geométrico do Espaço Amostral sob Engenharia Reversa.}
+                    \end{figure}
+                \end{column}
+            \end{columns}
+        \end{frame}
+
+        % SLIDE 15: Inserção de Elementos Gráficos em Destaque Único
+        % \begin{frame}{Resultados Experimentais Consolidados}{Análise visual e validação empírica do modelo}
+        % \end{frame}
+
+        \begin{frame}{Resultados Experimentais Consolidados}{Análise visual e validação empírica do modelo}
+            Testando imagens.
+
+            \begin{figure}[H]
+                \centering
+                \includegraphics[width=0.25\linewidth]{pic/Logo_UFPA.png} 
+                \caption{Teste de legenda.}
+            \end{figure}
+        \end{frame}

@@ -1,0 +1,165 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeSOXTheme}[2026/06/25 Organized SOXTheme Template]
+
+\RequirePackage{tikz}
+
+\mode<presentation>
+
+% ==============================================================================
+% 1. INITIALIZATION AND BEAMER OPTIONS
+% ==============================================================================
+\newif\ifbeamer@secheader
+\beamer@secheaderfalse
+\ProcessOptionsBeamer
+
+% REMOVE OS ÍCONES DE NAVEGAÇÃO DO RODAPÉ
+\setbeamertemplate{navigation symbols}{}
+
+% Definição dos temas base (Estrutura externa e interna)
+\useoutertheme[footline=authorinstitutetitle,subsection=false]{smoothbars}
+\useinnertheme{circles}
+
+% ==============================================================================
+% 2. COLOR PALETTE (BRANDING)
+% ==============================================================================
+% Definição das cores principais do template
+\definecolor{primaryColor}{HTML}{0066A6}  
+\definecolor{softBlue}{HTML}{F4F7FA}      
+\definecolor{darkText}{HTML}{1A1A1A}   
+\definecolor{lightGray}{HTML}{E0E0E0}     
+\definecolor{shadedGray}{HTML}{A0A0A0}    
+
+% Atribuição das cores aos elementos estruturais do Beamer
+\setbeamercolor{structure}{fg=primaryColor}
+\setbeamercolor{frametitle}{bg=primaryColor, fg=white}
+\setbeamercolor{title}{bg=primaryColor, fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+
+% Configuração das paletas nativas (Palettes 1 a 4)
+\setbeamercolor{palette primary}{fg=white, bg=primaryColor}
+\setbeamercolor{palette secondary}{fg=white, bg=primaryColor!75!black}
+\setbeamercolor{palette tertiary}{fg=white, bg=primaryColor!50!black}
+\setbeamercolor{palette quaternary}{fg=white, bg=primaryColor!50!black}
+
+% ==============================================================================
+% 3. BLOCKS AND INNER ELEMENTS CONFIGURATION
+% ==============================================================================
+% Blocos Padrão (Block)
+\setbeamercolor{block title}{fg=white, bg=primaryColor}
+\setbeamercolor{block body}{fg=darkText, bg=softBlue}
+\setbeamerfont{block title}{size=\large, series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Blocos de Exemplo (Example Block)
+\setbeamercolor{block title example}{fg=white, bg=primaryColor!80!black}
+\setbeamercolor{block body example}{fg=darkText, bg=softBlue}
+
+% Elementos de Listas e Bibliografia
+\setbeamercolor{item projected}{fg=white, bg=primaryColor}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+% Adiciona os marcadores (bullet points) para as subseções no sumário
+\setbeamertemplate{subsection in toc}{\leavevmode\leftskip=2em{\color{structure}$\bullet$}\hskip1em\inserttocsubsection\par}
+
+% ==============================================================================
+% 3.1 CUSTOM TITLE PAGE
+% ==============================================================================
+\setbeamertemplate{title page}{
+    \vfill % Mola invisível no topo
+    \begin{center}
+        % 1. Logo da instituição
+        \includegraphics[width=0.16\linewidth]{pic/Logo_UFPA.png} \\
+        \vspace{0.4cm}
+
+        % 2. Título Principal
+        {\Huge \textbf{\color{primaryColor}\inserttitle}} \\
+        \vspace{0.1cm}
+        
+        % 3. Linha divisória estética (um pouco mais curta)
+        {\color{primaryColor} \rule{0.6\textwidth}{1pt}} \\
+        \vspace{0.2cm}
+
+        % 4. Subtítulo
+        \ifx\insertsubtitle\@empty
+        \else
+            {\large \color{black!80} \insertsubtitle} \\
+        \fi
+        \vspace{0.2cm}
+
+        % 5. Autores empilhados 
+        {\normalsize \textbf{\insertauthor}} \\
+        \vspace{0.2cm}
+        
+        % 6. Nome da Instituição
+        {\footnotesize \insertinstitute} \\
+        \vspace{0.2cm}
+        
+        % 7. Data da apresentação
+        {\footnotesize \insertdate}
+    \end{center}
+    \vfill % Mola invisível na base
+}
+
+% ==============================================================================
+% 4. FOOTLINE CONFIGURATION (CUSTOM FOOTER)
+% ==============================================================================
+\newcommand{\frameofframes}{/}
+\newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
+
+\setbeamertemplate{footline}{
+    \begin{beamercolorbox}[colsep=0.5pt]{upper separation line foot}
+    \end{beamercolorbox}
+    
+    % Linha 1: Autor e Instituição
+    \begin{beamercolorbox}[ht=2.5ex, dp=1.125ex, leftskip=.3cm, rightskip=.3cm plus1fil]{palette secondary}
+        \leavevmode{\usebeamerfont{author in head/foot}\insertshortauthor}
+        \hfill
+        {\usebeamerfont{institute in head/foot}\insertshortinstitute}
+    \end{beamercolorbox}
+    
+    % Linha 2: Título do Slide e Contador de Páginas
+    \begin{beamercolorbox}[ht=2.5ex, dp=1.125ex, leftskip=.3cm, rightskip=.3cm plus1fil]{palette primary}
+        {\usebeamerfont{title in head/foot}\insertshorttitle}
+        \hfill
+        {\usebeamerfont{frame number}\insertframenumber~\frameofframes~\inserttotalframenumber}
+    \end{beamercolorbox}
+    
+    \begin{beamercolorbox}[colsep=0.5pt]{lower separation line foot}
+    \end{beamercolorbox}
+}
+
+% ==============================================================================
+% 5. SIDEBAR CONFIGURATION
+% ==============================================================================
+\setbeamercolor{sidebar}{bg=primaryColor}
+\setbeamercolor{section in sidebar}{fg=softBlue}
+\setbeamercolor{section in sidebar shaded}{fg=shadedGray}
+\setbeamercolor{subsection in sidebar}{fg=softBlue}
+\setbeamercolor{subsection in sidebar shaded}{fg=shadedGray}
+
+% ==============================================================================
+% 6. TRANSITION DYNAMICS (SECTION SLIDES)
+% ==============================================================================
+\AtBeginSection[]{
+    \begin{frame}
+        \setbeamerfont{section in toc}{series=\bfseries}
+        \setbeamerfont{subsection in toc}{series=\mdseries}
+        
+        \tableofcontents[
+            sectionstyle=show/hide,
+            subsectionstyle=show/show/hide,
+            subsubsectionstyle=hide
+        ]
+    \end{frame}
+}
+
+% ==============================================================================
+% 7. BACKGROUND CANVAS
+% ==============================================================================
+\setbeamertemplate{background}{
+    \typeout{Loading template background...}
+    \includegraphics[width=\paperwidth, height=\paperheight]{pic/back_01.pdf}
+}
+
+\mode<all>

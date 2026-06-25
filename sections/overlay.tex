@@ -1,0 +1,52 @@
+\section[Overlay]{Mecânicas de Overlays}
+\subsection{Listas e Foco Dinâmico}
+
+% SLIDE 1: Especificação global incremental
+\begin{frame}{Overlay Global Incremental}{Teste de reatividade com modificador estático}
+    Este slide avalia se o seu template responde corretamente à diretiva global de incrementação linear sem quebrar o alinhamento ou os marcadores (bullets).
+    
+    \begin{itemize}[<+->]
+        \item Primeiro elemento da lista incremental: validação de recuo primário.
+        \item Segundo elemento da lista incremental: validação de espaçamento inter-itens.
+        \item Terceiro elemento da lista contendo uma sublista embutida:
+        \begin{itemize}
+            \item Sub-item de nível dois herdando as características cromáticas do tema.
+            \item Segundo sub-item avaliando o limite de recuo e tamanho reduzido de fonte.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% SLIDE 2: Modificador de foco dinâmico
+\begin{frame}{Modificador de Foco Dinâmico}{Avaliação de contraste e reversão de estado}
+    Teste de fogo para a paleta de cores: o item ativo deve assumir a cor de alerta do seu template, e os outros devem adotar a cor padrão do seu texto (ou a opacidade padrão do tema).
+    
+    \begin{itemize}[<+-| alert@+>]
+        \item Item em foco no Frame 1: o texto deve disparar a cor de alerta configurada.
+        \item Item em foco no Frame 2: o item anterior deve perder obrigatoriamente a cor de alerta.
+        \item Item em foco no Frame 3: teste de estresse para ver se a estrutura volta ao normal.
+        \item Item em foco no Frame 4: término da cadeia de foco dinâmico.
+    \end{itemize}
+\end{frame}
+
+% SLIDE 3: Especificações mistas de exibição
+\begin{frame}{Especificações Mistas e Cirúrgicas de Exibição}{Casos de uso não-lineares}
+    Garante que o mapeamento das camadas de renderização do Beamer não conflite com elementos fixos do seu layout.
+    
+    \begin{enumerate}
+        \item<1-> Item persistente: Visível do frame 1 até o encerramento do slide.
+        \item<2> Item efêmero: Exibido exclusivamente durante o frame número 2.
+        \item<2-> Item tardio: Surge apenas a partir do frame número 2 e permanece ativo.
+        \item<3| alert@3> Item crítico: Surge no frame 3 disparando coloração de alerta específica.
+    \end{enumerate}
+\end{frame}
+
+% SLIDE 4: Description com overlays nas etiquetas descritivas
+\begin{frame}{Ambiente Description Avançado}{Mapeamento de overlays diretamente nas etiquetas estruturais}
+    Aqui testamos se as etiquetas (labels) do ambiente \texttt{description} obedecem aos gatilhos temporais do Beamer dentro da estrutura do seu tema.
+    
+    \begin{description}
+        \item<1->[\textbf{Vazamento por Thresholds:}] Cada divisão baseada em uma \textit{feature} $j$ e um valor de corte $s$.
+        \item<2->[\textbf{Natureza Determinística:}] As regras rígidas de \textit{if-else} facilitam a engenharia reversa do \textit{dataset}, tornando o modelo mais vulnerável que redes neurais profundas.
+        \item<3>[\textbf{\alert<3>{Aviso de Segurança:}}] Rótulo dinâmico que fica sob alerta absoluto exclusivamente no frame 3 da pilha de composição.
+    \end{description}
+\end{frame}

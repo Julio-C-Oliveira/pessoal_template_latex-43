@@ -1,0 +1,41 @@
+\section[Casos Extremos]{Casos Extremos de Compilação}
+    \subsection{Ambientes Especiais e Customizados}
+
+        % SLIDE 8: Slide [fragile] contendo Listings
+        \begin{frame}[fragile]{Código Fonte em Ambiente Fragile}{Validação de fontes monoespaçadas e caixas sintáticas}
+            Este slide possui o modificador \texttt{[fragile]}. Essencial para validar se o seu tema lida corretamente com macros externas de código sem quebrar margens ou paletas de cores do background.
+        \begin{lstlisting}[language=Python, caption={Algoritmo de Validação do Stress Test}]
+        def verificar_estabilidade_template(tema_nome):
+            elementos = ['blocos', 'overlays', 'fontes', 'tabelas']
+            for item in elementos:
+                print(f"Verificando componente critico: {item}")
+            return True
+        \end{lstlisting}
+        \end{frame}
+
+        % SLIDE 9: Slide [plain] para exibição máxima de conteúdo ou transições
+        \begin{frame}[plain]
+            \begin{center}
+                \vspace{1cm}
+                {\Huge \textbf{SLIDE EM MODO PLAIN}}\\
+                \vspace{0.5cm}
+                {\large Veja se o seu template removeu com sucesso cabeçalhos, rodapés, barras e contadores aqui.}
+                
+                \vspace{0.8cm}
+                \color{gray!20}\rule{0.85\textwidth}{4.3cm}
+            \end{center}
+        \end{frame}
+
+        % SLIDE 10: Slide [allowframebreaks] para referências bibliográficas automáticas
+        \begin{frame}[allowframebreaks]{Referências Bibliográficas Simuladas}{Demonstração de quebra automática de frames do Beamer}
+            Este slide força a quebra automática de páginas. Excelente para testar se os sufixos numéricos automáticos criados pelo Beamer (ex: Título I, Título II) quebram ou estouram a caixa do cabeçalho do seu template.
+            
+            \begin{itemize}
+                \item ARRAUJO, A. B. Mecânicas Ocultas do LaTeX e Gerenciamento de Memória Corporativa. Editora Avançada, v. 1, n. 2, p. 45-89, 2024.
+                \item BARBOSA, C. D.; SILVA, E. F. Engenharia de Templates Beamer para Universidades e Centros de Pesquisa Tecnológica. Revista de Tipografia Computacional, 2025.
+                \item CARDOSO, G. H. Teoria dos Overlays Dinâmicos e Correção de Jittering em Apresentações de Alta Performance. Journal of Slide Engineering, v. 12, 2025.
+                \item DIAS, I. F. Análise Comparativa entre Métodos de Renderização Gráfica dentro da Classe Beamer no Século XXI. Monografia Aplicada, UETA, 2026.
+                \item FERREIRA, J. K. Estresse de Fontes e Gerenciamento de Paletas de Cores de Alta Densidade Contratual. Anais do Congresso Internacional de LaTeX, 2026.
+                \item GOMES, L. M. Algoritmos de Proteção contra Transbordo de Caixa de Texto em Resoluções Widescreen 16:9. Computação Gráfica Revisada, 2026.
+            \end{itemize}
+        \end{frame}

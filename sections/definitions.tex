@@ -1,0 +1,69 @@
+% ==============================================================================
+% 1. IDIOMA, CODIFICAÇÃO E RECURSOS DO SISTEMA
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english, main=brazilian]{babel}
+\usepackage{hyperref}
+
+% ==============================================================================
+% 2. TIPOGRAFIA E FONTES
+% ==============================================================================
+\usepackage[sfdefault, lining]{FiraSans} 
+\usepackage{FiraMono}         
+\usefonttheme{professionalfonts}
+
+% ==============================================================================
+% 3. ESTRUTURAS MATEMÁTICAS, TABELAS E SUPORTE GRÁFICO
+% ==============================================================================
+\usepackage{latexsym, amsmath, booktabs, array, colortbl}
+\usepackage{graphicx, pstricks, float, stackengine, multicol}
+
+% ==============================================================================
+% 4. IMPORTAÇÃO DO TEMA CUSTOMIZADO (SOXTheme)
+% ==============================================================================
+\usepackage{template/beamerthemeSOXTheme} 
+
+% ==============================================================================
+% 5. CORES E MACROS CUSTOMIZADAS
+% ==============================================================================
+\usepackage{xcolor}
+\usepackage{calligra}
+
+\def\cmd#1{\texttt{\color{blue}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{red}\footnotesize #1}}
+
+\definecolor{deepblue}{RGB}{0,103,172}
+\definecolor{deepred}{rgb}{220,20,60}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+\definecolor{themeblue}{RGB}{0, 101, 189}
+
+% ==============================================================================
+% 6. CONFIGURAÇÃO UNIFICADA DO LISTINGS (CÓDIGO-FONTE)
+% ==============================================================================
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepblue},
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=single,
+    breaklines=true
+}
+
+% ==============================================================================
+% 7. METADADOS DA APRESENTAÇÃO
+% ==============================================================================
+\title[Stress Test Beamer]{Stress Test Definitivo para Templates Customizados}
+\subtitle[Mecânicas Avançadas]{Homologação de Limites Gráficos, Overlays Estritos e Tipografia}
+\author[Autor 01]{Autor 01 de Oliveira \\ Autor 02 da Costa}
+\institute[UFPA]{
+    Universidade Federal do Pará --- UFPA\\
+    Universidade de Engenharia e Tecnologia Aplicada --- UETA\\
+    \texttt{contato@seuenderecodeemail.com.br}
+}
+\date[\today]{\today}
